@@ -1,0 +1,11 @@
+[tools]
+# Editors read the version from lean-toolchain, so mise takes it from there.
+lean = "{{ read_file(path='lean-toolchain') | trim | split(pat=':v') | last }}"
+
+[tasks.setup]
+description = "Download Mathlib, already compiled"
+run = "lake exe cache get"
+
+[tasks.check]
+description = "Check every proof"
+run = "lake build --wfail"
