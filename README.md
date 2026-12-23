@@ -50,6 +50,7 @@ whether a model describes a real material.
 
 | File | Result | Notes (in Spanish) |
 | --- | --- | --- |
+| [ZeroDerivative](Caefisica/Calculus/ZeroDerivative.lean) | A function with derivative zero is constant. The conservation laws use it | |
 | [Curvature](Caefisica/Calculus/Curvature.lean) | The curvature of a curve is the length of r′ × r″ divided by the cube of the length of r′ | [Cálculo vectorial](https://web.caefisica.workers.dev/apuntes/cálculo/2-vectorial/) |
 | [Gradient](Caefisica/Calculus/Gradient.lean) | The derivative of f in the direction u is ∇f · u. Where ∇f is not zero, the tangent plane of the surface f = 0 is the plane perpendicular to ∇f | [Cálculo vectorial](https://web.caefisica.workers.dev/apuntes/cálculo/2-vectorial/) |
 

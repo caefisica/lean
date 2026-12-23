@@ -12,6 +12,10 @@ Without an external field, the magnetization of the mean-field Ising model solve
 solution is `m = 0`. Below `Tc` there are exactly three: `0`, and two of the same
 size and opposite sign.
 
+The solutions are the points where the line `m` meets the curve `tanh (a m)`,
+with `a = Tc / T`. The curve bends down for `m > 0`, so it meets the line there
+once at most, and only if it starts out steeper, `a > 1`.
+
 The Curie-Weiss equation is assumed, not derived.
 -/
 
@@ -21,102 +25,113 @@ namespace StatisticalPhysics
 
 open Real Set
 
+/-! ### The hyperbolic tangent -/
+
 theorem hasDerivAt_tanh (x : ℝ) : HasDerivAt tanh (1 / cosh x ^ 2) x := by
-  have h := (hasDerivAt_sinh x).div (hasDerivAt_cosh x) (cosh_pos x).ne'
-  have he : tanh = sinh / cosh := funext tanh_eq_sinh_div_cosh
-  rw [he]
-  refine h.congr_deriv ?_
+  have hquotient : tanh = sinh / cosh := funext tanh_eq_sinh_div_cosh
+  rw [hquotient]
+  refine ((hasDerivAt_sinh x).div (hasDerivAt_cosh x) (cosh_pos x).ne').congr_deriv ?_
   rw [← cosh_sq_sub_sinh_sq x]
   ring
 
-/-- The curve `tanh` bends down for positive arguments. -/
+theorem continuous_tanh : Continuous tanh :=
+  continuous_iff_continuousAt.mpr fun x => (hasDerivAt_tanh x).continuousAt
+
+/-- The curve `tanh` bends down for positive arguments: its slope decreases. -/
 theorem strictConcaveOn_tanh : StrictConcaveOn ℝ (Ici 0) tanh := by
-  refine StrictAntiOn.strictConcaveOn_of_deriv (convex_Ici 0)
-    (fun x _ => (hasDerivAt_tanh x).continuousAt.continuousWithinAt) ?_
+  refine StrictAntiOn.strictConcaveOn_of_deriv (convex_Ici 0) continuous_tanh.continuousOn ?_
   rw [interior_Ici]
   intro x hx y hy hxy
   rw [(hasDerivAt_tanh x).deriv, (hasDerivAt_tanh y).deriv]
-  have h : cosh x < cosh y := cosh_strictMonoOn (mem_Ici.mpr (le_of_lt hx))
-    (mem_Ici.mpr (le_of_lt hy)) hxy
+  have hcosh : cosh x < cosh y :=
+    cosh_strictMonoOn (mem_Ici.mpr (le_of_lt hx)) (mem_Ici.mpr (le_of_lt hy)) hxy
   have := cosh_pos x
   gcongr
 
 theorem tanh_lt_self {x : ℝ} (hx : 0 < x) : tanh x < x := by
-  have hd : ∀ x, HasDerivAt (fun x => x - tanh x) (1 - 1 / cosh x ^ 2) x :=
-    fun x => (hasDerivAt_id x).sub (hasDerivAt_tanh x)
-  have h : StrictMonoOn (fun x => x - tanh x) (Ici 0) := by
+  have hd (x : ℝ) : HasDerivAt (fun x => x - tanh x) (1 - 1 / cosh x ^ 2) x :=
+    (hasDerivAt_id x).sub (hasDerivAt_tanh x)
+  have hincreasing : StrictMonoOn (fun x => x - tanh x) (Ici 0) := by
     refine strictMonoOn_of_deriv_pos (convex_Ici 0)
-      (fun x _ => (hd x).continuousAt.continuousWithinAt) ?_
-    rw [interior_Ici]
-    intro x hx
+      (continuous_id.sub continuous_tanh).continuousOn fun x hx => ?_
+    rw [interior_Ici] at hx
     rw [(hd x).deriv, sub_pos, div_lt_one (pow_pos (cosh_pos x) 2)]
     exact one_lt_pow₀ (one_lt_cosh.mpr (ne_of_gt hx)) two_ne_zero
-  simpa using h (mem_Ici.mpr le_rfl) (mem_Ici.mpr hx.le) hx
+  simpa using hincreasing (mem_Ici.mpr le_rfl) (mem_Ici.mpr hx.le) hx
 
-variable {T Tc m : ℝ}
+/-! ### Positive solutions of `m = tanh (a m)` -/
+
+variable {a m n : ℝ}
+
+/-- Between `0` and a solution `n`, the curve is above the line. -/
+theorem lt_tanh_of_lt (ha : 0 < a) (hm : 0 < m) (hmn : m < n) (hn : n = tanh (a * n)) :
+    m < tanh (a * m) := by
+  have hn₀ : 0 < n := hm.trans hmn
+  have han : 0 < a * n := mul_pos ha hn₀
+  have hchord := strictConcaveOn_tanh.2 (mem_Ici.mpr le_rfl) (mem_Ici.mpr han.le) han.ne
+    (sub_pos.mpr ((div_lt_one hn₀).mpr hmn)) (div_pos hm hn₀) (sub_add_cancel 1 (m / n))
+  have hpoint : m / n * (a * n) = a * m := by field_simp
+  simpa [hpoint, ← hn, hn₀.ne'] using hchord
+
+theorem eq_of_solutions (ha : 0 < a) (hm₀ : 0 < m) (hn₀ : 0 < n) (hm : m = tanh (a * m))
+    (hn : n = tanh (a * n)) : m = n := by
+  rcases lt_trichotomy m n with hlt | heq | hgt
+  · exact absurd hm (lt_tanh_of_lt ha hm₀ hlt hn).ne
+  · exact heq
+  · exact absurd hn (lt_tanh_of_lt ha hn₀ hgt hm).ne
+
+/-- If `a > 1`, the curve is above the line at `m = arcosh a / a` and below it at
+`m = 1`, so they meet in between. -/
+theorem exists_solution (ha : 1 < a) : ∃ m, 0 < m ∧ m = tanh (a * m) := by
+  have ha₀ : 0 < a := one_pos.trans ha
+  have hx : 0 < arcosh a := arcosh_pos ha
+  have habove : arcosh a / a < tanh (a * (arcosh a / a)) := by
+    rw [mul_div_cancel₀ _ ha₀.ne', tanh_eq_sinh_div_cosh, cosh_arcosh ha.le]
+    exact div_lt_div_of_pos_right (self_lt_sinh_iff.mpr hx) ha₀
+  have hbelow : tanh (a * 1) < 1 := tanh_lt_one _
+  have hcont : Continuous fun m => m - tanh (a * m) :=
+    continuous_id.sub (continuous_tanh.comp (continuous_const.mul continuous_id))
+  obtain ⟨m, hm, hzero⟩ := intermediate_value_Icc (habove.trans (tanh_lt_one _)).le
+    hcont.continuousOn ⟨(sub_neg.mpr habove).le, (sub_pos.mpr hbelow).le⟩
+  exact ⟨m, (div_pos hx ha₀).trans_le hm.1, sub_eq_zero.mp hzero⟩
+
+/-! ### The magnetization -/
+
+variable {T Tc : ℝ}
+
+/-- The equation does not change if the magnetization changes sign. -/
+theorem neg_eq_tanh_iff : -m = tanh (a * -m) ↔ m = tanh (a * m) := by
+  rw [mul_neg, tanh_neg, neg_inj]
 
 /-- **At `Tc` and above there is no magnetization.** -/
 theorem eq_zero_of_le (hTc : 0 < Tc) (hT : Tc ≤ T) (hm : m = tanh (Tc / T * m)) : m = 0 := by
-  have hT₀ := hTc.trans_le hT
-  have key : ∀ m, 0 < m → m ≠ tanh (Tc / T * m) := fun m hm h => by
-    have h₁ := tanh_lt_self (mul_pos (div_pos hTc hT₀) hm)
-    have h₂ := mul_le_of_le_one_left hm.le ((div_le_one hT₀).mpr hT)
-    linarith
-  rcases lt_trichotomy m 0 with h | h | h
-  · refine absurd ?_ (key (-m) (neg_pos.mpr h))
-    rw [mul_neg, tanh_neg, ← hm]
-  · exact h
-  · exact absurd hm (key m h)
+  have hT₀ : 0 < T := hTc.trans_le hT
+  have hbelow (n : ℝ) (hn : 0 < n) : tanh (Tc / T * n) < n := calc
+    tanh (Tc / T * n) < Tc / T * n := tanh_lt_self (mul_pos (div_pos hTc hT₀) hn)
+    _ ≤ n := mul_le_of_le_one_left hn.le ((div_le_one hT₀).mpr hT)
+  rcases lt_trichotomy m 0 with hneg | hzero | hpos
+  · exact absurd (neg_eq_tanh_iff.mpr hm) (hbelow (-m) (neg_pos.mpr hneg)).ne'
+  · exact hzero
+  · exact absurd hm (hbelow m hpos).ne'
 
 /-- **Below `Tc` there is exactly one positive magnetization.** -/
 theorem existsUnique_magnetization (hT : 0 < T) (h : T < Tc) :
     ∃! m, 0 < m ∧ m = tanh (Tc / T * m) := by
   have ha : 1 < Tc / T := (one_lt_div hT).mpr h
-  have ha₀ : 0 < Tc / T := one_pos.trans ha
-  obtain ⟨m, ⟨hm₁, -⟩, hm₂⟩ : ∃ m ∈ Icc (arcosh (Tc / T) / (Tc / T)) 1,
-      m - tanh (Tc / T * m) = 0 := by
-    have hx : 0 < arcosh (Tc / T) := arcosh_pos ha
-    have hlt : arcosh (Tc / T) / (Tc / T) < tanh (arcosh (Tc / T)) := by
-      rw [tanh_eq_sinh_div_cosh, cosh_arcosh ha.le]
-      exact div_lt_div_of_pos_right (self_lt_sinh_iff.mpr hx) ha₀
-    have hcont : Continuous fun m => m - tanh (Tc / T * m) :=
-      continuous_id.sub ((continuous_iff_continuousAt.mpr
-        fun x => (hasDerivAt_tanh x).continuousAt).comp (continuous_const.mul continuous_id))
-    refine intermediate_value_Icc (hlt.trans (tanh_lt_one _)).le hcont.continuousOn ⟨?_, ?_⟩
-    · rw [mul_div_cancel₀ _ ha₀.ne']
-      exact (sub_neg.mpr hlt).le
-    · exact (sub_pos.mpr (tanh_lt_one _)).le
-  have hm₀ : 0 < m := (div_pos (arcosh_pos ha) ha₀).trans_le hm₁
-  -- Between 0 and a solution, the curve lies above the line, so it cannot meet it.
-  have key : ∀ m n, 0 < m → m < n → m = tanh (Tc / T * m) → n ≠ tanh (Tc / T * n) := by
-    intro m n hm hmn hm' hn'
-    have hn := hm.trans hmn
-    have hs := strictConcaveOn_tanh.2 (mem_Ici.mpr le_rfl)
-      (mem_Ici.mpr (mul_pos ha₀ hn).le) (mul_pos ha₀ hn).ne
-      (sub_pos.mpr ((div_lt_one hn).mpr hmn)) (div_pos hm hn) (sub_add_cancel 1 (m / n))
-    simp only [smul_eq_mul, mul_zero, tanh_zero, zero_add] at hs
-    rw [← hn', div_mul_cancel₀ _ hn.ne',
-      show m / n * (Tc / T * n) = Tc / T * m by field_simp, ← hm'] at hs
-    exact lt_irrefl _ hs
-  refine ⟨m, ⟨hm₀, sub_eq_zero.mp hm₂⟩, fun n ⟨hn₀, hn⟩ => ?_⟩
-  rcases lt_trichotomy n m with hlt | heq | hlt
-  · exact absurd (sub_eq_zero.mp hm₂) (key n m hn₀ hlt hn)
-  · exact heq
-  · exact absurd hn (key m n hm₀ hlt (sub_eq_zero.mp hm₂))
+  obtain ⟨m, hm₀, hm⟩ := exists_solution ha
+  exact ⟨m, ⟨hm₀, hm⟩, fun n ⟨hn₀, hn⟩ => eq_of_solutions (one_pos.trans ha) hn₀ hm₀ hn hm⟩
 
 /-- **Below `Tc` the equation has exactly three solutions.** -/
 theorem exists_solutions_eq (hT : 0 < T) (h : T < Tc) :
-    ∃ m₀, 0 < m₀ ∧ {m | m = tanh (Tc / T * m)} = {-m₀, 0, m₀} := by
+    ∃ m₀, 0 < m₀ ∧ ∀ m, m = tanh (Tc / T * m) ↔ m = -m₀ ∨ m = 0 ∨ m = m₀ := by
   obtain ⟨m₀, ⟨hpos, hm₀⟩, huniq⟩ := existsUnique_magnetization hT h
-  refine ⟨m₀, hpos, Set.ext fun m => ⟨fun hm => ?_, ?_⟩⟩
-  · rw [mem_ofPred_eq] at hm
-    rcases lt_trichotomy m 0 with hlt | heq | hlt
-    · left
-      rw [← huniq (-m) ⟨neg_pos.mpr hlt, by rw [mul_neg, tanh_neg, ← hm]⟩, neg_neg]
-    · exact Or.inr (Or.inl heq)
-    · exact Or.inr (Or.inr (huniq m ⟨hlt, hm⟩))
+  refine ⟨m₀, hpos, fun m => ⟨fun hm => ?_, ?_⟩⟩
+  · rcases lt_trichotomy m 0 with hneg | hzero | hpos
+    · exact Or.inl (neg_eq_iff_eq_neg.mp (huniq (-m) ⟨neg_pos.mpr hneg, neg_eq_tanh_iff.mpr hm⟩))
+    · exact Or.inr (Or.inl hzero)
+    · exact Or.inr (Or.inr (huniq m ⟨hpos, hm⟩))
   · rintro (rfl | rfl | rfl)
-    · rw [mem_ofPred_eq, mul_neg, tanh_neg, ← hm₀]
+    · exact neg_eq_tanh_iff.mpr hm₀
     · simp
     · exact hm₀
 
