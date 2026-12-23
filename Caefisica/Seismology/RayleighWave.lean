@@ -10,6 +10,11 @@ A P wave and an SV wave that fade with depth, of amplitudes `A` and `B`, leave t
 surface free of traction only if their speed `c` satisfies Rayleigh's equation. In
 a Poisson solid, where `α² = 3β²`, that equation has a single solution slower than
 the S wave, `c = √(2 - 2/√3) β`, about `0.919 β`.
+
+1. The two conditions of the free surface have a solution other than zero exactly
+   when Rayleigh's equation holds.
+2. In a Poisson solid, the square of that equation factors, with `ξ = c² / β²`.
+3. Only one of its roots lies between `0` and `1`.
 -/
 
 @[expose] public section

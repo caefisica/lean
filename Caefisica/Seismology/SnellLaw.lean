@@ -12,6 +12,12 @@ A ray goes from a height `a` above a contact to a depth `c` below it, a horizont
 distance `b` away, and crosses the contact at `x`. Its speed is `v₁` above and `v₂`
 below. The travel time is least exactly where `sin i₁ / v₁ = sin i₂ / v₂`, and only
 one crossing point is that fast.
+
+1. The length of each leg, as a function of `x`, lies above its tangent line, whose
+   slope is the sine of the angle.
+2. Adding the two legs, the slopes cancel where Snell's law holds. So any other
+   crossing point takes longer.
+3. Conversely, at the least time the derivative is zero, and that is Snell's law.
 -/
 
 @[expose] public section
@@ -30,26 +36,32 @@ noncomputable def sinAngle (a x : ℝ) : ℝ := x / √(a ^ 2 + x ^ 2)
 
 variable {a b c v₁ v₂ x y : ℝ}
 
-/-- The length of a leg lies above its tangent line. -/
+/-- The Cauchy–Schwarz inequality for the legs `(a, x)` and `(a, y)`. -/
+theorem sq_add_mul_lt (ha : 0 < a) (hxy : y ≠ x) :
+    a ^ 2 + x * y < √(a ^ 2 + x ^ 2) * √(a ^ 2 + y ^ 2) := by
+  rw [← sqrt_mul (by positivity)]
+  apply lt_sqrt_of_sq_lt
+  have : 0 < (a * (y - x)) ^ 2 := by
+    have := sub_ne_zero.mpr hxy
+    positivity
+  linear_combination this
+
+/-- The value at `y` of the tangent line at `x`. -/
+theorem sqrt_add_mul_eq (ha : 0 < a) (x y : ℝ) :
+    √(a ^ 2 + x ^ 2) + (y - x) * sinAngle a x = (a ^ 2 + x * y) / √(a ^ 2 + x ^ 2) := by
+  have hsq : √(a ^ 2 + x ^ 2) ^ 2 = a ^ 2 + x ^ 2 := sq_sqrt (by positivity)
+  rw [sinAngle]
+  field_simp
+  linear_combination hsq
+
+/-- Step 1: the length of a leg lies above its tangent line. -/
 theorem sqrt_add_mul_lt (ha : 0 < a) (hxy : y ≠ x) :
     √(a ^ 2 + x ^ 2) + (y - x) * sinAngle a x < √(a ^ 2 + y ^ 2) := by
-  have hr : 0 < √(a ^ 2 + x ^ 2) := by positivity
-  have hsq : √(a ^ 2 + x ^ 2) ^ 2 = a ^ 2 + x ^ 2 := sq_sqrt (by positivity)
-  have hprod : a ^ 2 + x * y < √(a ^ 2 + x ^ 2) * √(a ^ 2 + y ^ 2) := by
-    rw [← sqrt_mul (by positivity)]
-    apply lt_sqrt_of_sq_lt
-    have : 0 < (a * (y - x)) ^ 2 := by
-      have := sub_ne_zero.mpr hxy
-      positivity
-    linear_combination this
-  have hline : √(a ^ 2 + x ^ 2) + (y - x) * sinAngle a x =
-      (a ^ 2 + x * y) / √(a ^ 2 + x ^ 2) := by
-    rw [sinAngle]
-    field_simp
-    linear_combination hsq
-  rw [hline, div_lt_iff₀ hr]
-  linarith
+  rw [sqrt_add_mul_eq ha, div_lt_iff₀ (by positivity), mul_comm (√_)]
+  exact sq_add_mul_lt ha hxy
 
+/-- The derivative of the travel time is the difference between the two sides of
+Snell's law. -/
 theorem hasDerivAt_travelTime (ha : 0 < a) (hc : 0 < c) (x : ℝ) :
     HasDerivAt (travelTime a b c v₁ v₂) (sinAngle a x / v₁ - sinAngle c (b - x) / v₂) x := by
   have h₁ : HasDerivAt (fun x => a ^ 2 + x ^ 2) (2 * x) x := by
