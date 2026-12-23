@@ -1,43 +1,47 @@
 # lean
 
-Demostraciones de resultados de los
-[apuntes de caefisica](https://web.caefisica.workers.dev/apuntes/), escritas en
-[Lean 4](https://lean-lang.org/) con
-[Mathlib](https://github.com/leanprover-community/mathlib4). Lean revisa cada
-paso y rechaza una demostración incompleta.
+[Lean 4](https://lean-lang.org/) proofs of results from the
+[caefisica physics notes](https://web.caefisica.workers.dev/apuntes/), built on
+[Mathlib](https://github.com/leanprover-community/mathlib4).
 
-Lean confirma que la conclusión sale de las hipótesis. No dice si el modelo
-describe bien un material.
+Lean confirms that a result follows from its assumptions. It does not tell you
+whether a model describes a real material.
 
-## Estado sólido
+## Solid state
 
-| Archivo | Qué demuestra | Apuntes |
+| File | Result | Notes (in Spanish) |
 | --- | --- | --- |
-| [Simetria.lean](Caefisica/EstadoSolido/Simetria.lean) | Un giro que conserva una red solo puede ser de 60°, 90°, 120°, 180° o 360° | [Simetría](https://web.caefisica.workers.dev/apuntes/estado-sólido/7-simetría/) |
-| [Cristales.lean](Caefisica/EstadoSolido/Cristales.lean) | Los vectores de la red recíproca cumplen aᵢ · bⱼ = 2π δᵢⱼ | [Cristales](https://web.caefisica.workers.dev/apuntes/estado-sólido/2-cristales/) |
-| [Bandas.lean](Caefisica/EstadoSolido/Bandas.lean) | Las ondas de Bloch son estados propios de la cadena de enlace fuerte, y la banda mide 4B | [Bandas de energía](https://web.caefisica.workers.dev/apuntes/estado-sólido/3-bandas-de-energía/) |
-| [Enlace.lean](Caefisica/EstadoSolido/Enlace.lean) | El potencial de Lennard-Jones tiene un solo mínimo, en 2^(1/6) σ | [Enlace químico](https://web.caefisica.workers.dev/apuntes/estado-sólido/6-enlace-químico/) |
+| [CrystalRotation](Caefisica/SolidState/CrystalRotation.lean) | A rotation that preserves a lattice is by 60°, 90°, 120°, 180° or 360° | [Simetría](https://web.caefisica.workers.dev/apuntes/estado-sólido/7-simetría/) |
+| [ReciprocalLattice](Caefisica/SolidState/ReciprocalLattice.lean) | The reciprocal vectors satisfy aᵢ · bⱼ = 2π δᵢⱼ | [Cristales](https://web.caefisica.workers.dev/apuntes/estado-sólido/2-cristales/) |
+| [Diffraction](Caefisica/SolidState/Diffraction.lean) | A wave is diffracted by G exactly when 2 k · G = G² | [Cristales](https://web.caefisica.workers.dev/apuntes/estado-sólido/2-cristales/) |
+| [BlochTheorem](Caefisica/SolidState/BlochTheorem.lean) | In a one-dimensional periodic potential, every allowed energy has a state that is a plane wave times a periodic function | [Bandas de energía](https://web.caefisica.workers.dev/apuntes/estado-sólido/3-bandas-de-energía/) |
+| [TightBindingChain](Caefisica/SolidState/TightBindingChain.lean) | Bloch waves are eigenstates of the chain, and the band is 4B wide | [Bandas de energía](https://web.caefisica.workers.dev/apuntes/estado-sólido/3-bandas-de-energía/) |
+| [LennardJones](Caefisica/SolidState/LennardJones.lean) | The potential has a single minimum, at 2^(1/6) σ | [Enlace químico](https://web.caefisica.workers.dev/apuntes/estado-sólido/6-enlace-químico/) |
 
-## Revisar las demostraciones
+## Check the proofs
 
-Necesitas [mise](https://mise.jdx.dev/) y unos 11 GB libres.
+You need [mise](https://mise.jdx.dev/) and about 11 GB of free space.
 
 ```sh
 mise install
-mise run setup   # descarga Mathlib ya compilado
+mise run setup   # downloads Mathlib, already compiled
 mise run check
 ```
 
-Para leer una demostración paso a paso, abre la carpeta en VS Code con la
-extensión [Lean 4](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4).
+To step through a proof, open the folder in VS Code with the
+[Lean 4 extension](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4).
 
-## Añadir una demostración
+## Add a proof
 
-1. Elige un resultado de los apuntes que sea una consecuencia matemática de sus
-   hipótesis. Una medida o una aproximación numérica no sirve.
-2. Crea el archivo en la carpeta de su curso. `mise run check` lo incluye solo.
-3. Escribe al inicio qué demuestra y a qué ecuación de los apuntes corresponde.
-4. Añade una fila a la tabla de arriba.
+1. Pick a result from the notes that follows mathematically from its
+   assumptions. A measurement or a numerical estimate does not qualify.
+2. Create `Caefisica/<Subject>/<Result>.lean`, named after the result.
+   `mise run check` picks it up.
+3. Follow Mathlib's [naming](https://leanprover-community.github.io/contribute/naming.html)
+   and [style](https://leanprover-community.github.io/contribute/style.html)
+   guides, and use the subject as the namespace. Start the file with what it
+   proves.
+4. Add a row to the table above.
 
-[Physlib](https://github.com/leanprover-community/physlib) es un proyecto mayor,
-en inglés, con más áreas de la física.
+[Physlib](https://github.com/leanprover-community/physlib) is a larger project
+that covers more areas of physics.
