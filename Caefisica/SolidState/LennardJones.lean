@@ -3,35 +3,33 @@ module
 public import Mathlib
 
 /-!
-# El potencial de Lennard-Jones
+# The Lennard-Jones potential
 
-Para dos átomos, `u(R) = 4ε[(σ/R)¹² - (σ/R)⁶]`. La energía nunca baja de `-ε`, y
-llega a ese valor solo cuando `(R/σ)⁶ = 2`, es decir, en `R = 2^{1/6} σ`.
-
-Es la ecuación (10) de las notas de Enlace químico.
+For two atoms, `u(R) = 4ε[(σ/R)¹² - (σ/R)⁶]`. The energy never drops below `-ε`,
+and reaches it only when `(R/σ)⁶ = 2`, that is, at `R = 2^{1/6} σ`.
 -/
 
 @[expose] public section
 
-namespace EstadoSolido
+namespace SolidState
 
-/-- El potencial de Lennard-Jones. -/
+/-- The Lennard-Jones potential. -/
 noncomputable def lennardJones (ε σ R : ℝ) : ℝ :=
   4 * ε * ((σ / R) ^ 12 - (σ / R) ^ 6)
 
-/-- La energía sobre el fondo del pozo es un cuadrado perfecto. -/
+/-- The energy above the bottom of the well is a perfect square. -/
 theorem lennardJones_eq (ε σ R : ℝ) :
     lennardJones ε σ R = -ε + ε * (2 * (σ / R) ^ 6 - 1) ^ 2 := by
   rw [lennardJones]
   ring
 
-/-- El pozo tiene profundidad `ε`. -/
-theorem lennardJones_ge {ε : ℝ} (hε : 0 ≤ ε) (σ R : ℝ) :
+/-- The well has depth `ε`. -/
+theorem neg_le_lennardJones {ε : ℝ} (hε : 0 ≤ ε) (σ R : ℝ) :
     -ε ≤ lennardJones ε σ R := by
   rw [lennardJones_eq]
   nlinarith [mul_nonneg hε (sq_nonneg (2 * (σ / R) ^ 6 - 1))]
 
-/-- **El mínimo está en `R = 2^{1/6} σ`**, y en ninguna otra distancia. -/
+/-- **The minimum is at `R = 2^{1/6} σ`**, and at no other distance. -/
 theorem lennardJones_eq_neg_iff {ε σ R : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (hR : 0 < R) :
     lennardJones ε σ R = -ε ↔ R = 2 ^ (1 / 6 : ℝ) * σ := by
   have h2 : ((2 : ℝ) ^ (1 / 6 : ℝ)) ^ 6 = 2 := by
@@ -46,4 +44,4 @@ theorem lennardJones_eq_neg_iff {ε σ R : ℝ} (hε : 0 < ε) (hσ : 0 < σ) (h
   rw [h6, ← pow_left_inj₀ hR.le (by positivity) (by norm_num : (6 : ℕ) ≠ 0),
     mul_pow, h2]
 
-end EstadoSolido
+end SolidState
