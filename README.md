@@ -39,6 +39,20 @@ whether a model describes a real material.
 | [CentralForce](Caefisica/AnalyticalMechanics/CentralForce.lean) | Under a central force, angular momentum is conserved and the motion stays in a plane | [Fuerzas centrales](https://web.caefisica.workers.dev/apuntes/mecánica-analítica/7-fuerzas-centrales/) |
 | [LorentzTransformation](Caefisica/AnalyticalMechanics/LorentzTransformation.lean) | A linear change of coordinates that preserves the interval, and reverses neither axis, is a Lorentz transformation. Speeds below c add up to a speed below c | [Relatividad especial](https://web.caefisica.workers.dev/apuntes/mecánica-analítica/10-relatividad-especial/) |
 
+## Classical mechanics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [NoetherTheorem](Caefisica/ClassicalMechanics/NoetherTheorem.lean) | A symmetry of the Lagrangian gives a conserved quantity. Among them are the energy, the momentum of a cyclic coordinate and the conserved quantity of the damped oscillator | [Principios variacionales](https://web.caefisica.workers.dev/apuntes/mecánica-clásica/2-principios-variacionales/) |
+| [HamiltonEquations](Caefisica/ClassicalMechanics/HamiltonEquations.lean) | Lagrange's equations give Hamilton's equations, and H is conserved when it does not depend on time | [Ecuaciones de Hamilton](https://web.caefisica.workers.dev/apuntes/mecánica-clásica/3-ecuaciones-de-hamilton/) |
+
+## Mathematical physics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [EquationType](Caefisica/MathematicalPhysics/EquationType.lean) | A change of coordinates does not change whether a second-order equation is hyperbolic, elliptic or parabolic, and characteristic coordinates give its canonical form | [Clasificación](https://web.caefisica.workers.dev/apuntes/física-matemática/2-clasificación/) |
+| [MaximumPrinciple](Caefisica/MathematicalPhysics/MaximumPrinciple.lean) | In a bounded region, a harmonic function takes its largest and smallest values on the boundary, so Dirichlet's problem has at most one solution | [Funciones de Green](https://web.caefisica.workers.dev/apuntes/física-matemática/3-funciones-de-green/) |
+
 ## Statistical physics
 
 | File | Result | Notes (in Spanish) |
