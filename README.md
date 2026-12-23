@@ -32,6 +32,20 @@ whether a model describes a real material.
 | [DecayChain](Caefisica/NuclearPhysics/DecayChain.lean) | The formula for the daughters of a radioactive parent is the only solution, and gives the transient equilibrium | [Radiactividad](https://web.caefisica.workers.dev/apuntes/física-nuclear/4-radiactividad/) |
 | [PairProduction](Caefisica/NuclearPhysics/PairProduction.lean) | A photon cannot become an electron and a positron in empty space | [Radiación y materia](https://web.caefisica.workers.dev/apuntes/física-nuclear/6-radiación-y-materia/) |
 
+## Analytical mechanics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [CentralForce](Caefisica/AnalyticalMechanics/CentralForce.lean) | Under a central force, angular momentum is conserved and the motion stays in a plane | [Fuerzas centrales](https://web.caefisica.workers.dev/apuntes/mecánica-analítica/7-fuerzas-centrales/) |
+| [LorentzTransformation](Caefisica/AnalyticalMechanics/LorentzTransformation.lean) | A linear change of coordinates that preserves the interval, and reverses neither axis, is a Lorentz transformation. Speeds below c add up to a speed below c | [Relatividad especial](https://web.caefisica.workers.dev/apuntes/mecánica-analítica/10-relatividad-especial/) |
+
+## Statistical physics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [GibbsDistribution](Caefisica/StatisticalPhysics/GibbsDistribution.lean) | The Gibbs distribution is the only minimum of the free energy | [Entropía y flujo de calor](https://web.caefisica.workers.dev/apuntes/física-estadística/8a-entropía/) |
+| [MeanFieldMagnet](Caefisica/StatisticalPhysics/MeanFieldMagnet.lean) | Without a field, the mean-field equation has three solutions below the critical temperature, and only m = 0 from there up | [Ferromagnetismo y modelo de Ising](https://web.caefisica.workers.dev/apuntes/física-estadística/12-modelo-de-ising/) |
+
 ## Check the proofs
 
 You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
