@@ -46,6 +46,13 @@ whether a model describes a real material.
 | [NoetherTheorem](Caefisica/ClassicalMechanics/NoetherTheorem.lean) | A symmetry of the Lagrangian gives a conserved quantity. Among them are the energy, the momentum of a cyclic coordinate and the conserved quantity of the damped oscillator | [Principios variacionales](https://web.caefisica.workers.dev/apuntes/mecánica-clásica/2-principios-variacionales/) |
 | [HamiltonEquations](Caefisica/ClassicalMechanics/HamiltonEquations.lean) | Lagrange's equations give Hamilton's equations, and H is conserved when it does not depend on time | [Ecuaciones de Hamilton](https://web.caefisica.workers.dev/apuntes/mecánica-clásica/3-ecuaciones-de-hamilton/) |
 
+## Calculus
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [Curvature](Caefisica/Calculus/Curvature.lean) | The curvature of a curve is the length of r′ × r″ divided by the cube of the length of r′ | [Cálculo vectorial](https://web.caefisica.workers.dev/apuntes/cálculo/2-vectorial/) |
+| [Gradient](Caefisica/Calculus/Gradient.lean) | The derivative of f in the direction u is ∇f · u. Where ∇f is not zero, the tangent plane of the surface f = 0 is the plane perpendicular to ∇f | [Cálculo vectorial](https://web.caefisica.workers.dev/apuntes/cálculo/2-vectorial/) |
+
 ## Mathematical physics
 
 | File | Result | Notes (in Spanish) |
