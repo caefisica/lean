@@ -100,6 +100,18 @@ whether a model describes a real material.
 | --- | --- | --- |
 | [LeviCivita](Caefisica/Electromagnetism/LeviCivita.lean) | The products of two Levi-Civita tensors, and the triple cross product A × (B × C) = B(A · C) − C(A · B) | [Notación indicial y campos vectoriales](https://web.caefisica.workers.dev/apuntes/electromagnetismo/1-análisis-vectorial/) |
 
+## Seismology
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [WaveReflection](Caefisica/Seismology/WaveReflection.lean) | The continuity conditions fix the reflected and transmitted amplitudes, and the energy is conserved. Beyond the critical angle all of it is reflected | [Ondas en una cuerda](https://web.caefisica.workers.dev/apuntes/sismología/1-ondas-en-una-cuerda/) |
+| [PrincipalStress](Caefisica/Seismology/PrincipalStress.lean) | A symmetric stress has three perpendicular principal axes, and no plane has more shear than half the difference of the extreme stresses | [Esfuerzo y deformación](https://web.caefisica.workers.dev/apuntes/sismología/2-esfuerzo-y-deformación/) |
+| [BodyWaves](Caefisica/Seismology/BodyWaves.lean) | The only plane waves of an isotropic solid are the P wave and the S wave | [Ondas P y S](https://web.caefisica.workers.dev/apuntes/sismología/3-ondas-p-y-s/) |
+| [SnellLaw](Caefisica/Seismology/SnellLaw.lean) | A path across a contact is the fastest exactly when it satisfies Snell's law | [Ondas en una interfaz](https://web.caefisica.workers.dev/apuntes/sismología/4-ondas-en-una-interfaz/) |
+| [RayleighWave](Caefisica/Seismology/RayleighWave.lean) | In a Poisson solid the Rayleigh wave has a single speed, √(2 − 2/√3) β | [Ondas superficiales y dispersión](https://web.caefisica.workers.dev/apuntes/sismología/5-ondas-superficiales/) |
+| [HeadWave](Caefisica/Seismology/HeadWave.lean) | The travel time of the head wave, and the distance from which it arrives before the direct wave | [Refracción y reflexión sísmica](https://web.caefisica.workers.dev/apuntes/sismología/7-refracción-y-reflexión/) |
+| [DoubleCouple](Caefisica/Seismology/DoubleCouple.lean) | The moment tensor of a fault has the axes n + d, n − d and n × d, with values M₀, −M₀ and 0 | [Mecanismos focales y tensor de momento](https://web.caefisica.workers.dev/apuntes/sismología/11-mecanismos-focales/) |
+
 ## Check the proofs
 
 You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
