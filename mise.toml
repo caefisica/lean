@@ -3,8 +3,8 @@
 lean = "{{ read_file(path='lean-toolchain') | trim | split(pat=':v') | last }}"
 
 [tasks.setup]
-description = "Download Mathlib, already compiled"
-run = "lake exe cache get"
+description = "Download the parts of Mathlib that the proofs import, already compiled"
+run = "lake exe cache get Caefisica/*/*.lean"
 
 [tasks.check]
 description = "Check every proof"

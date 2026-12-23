@@ -20,11 +20,11 @@ whether a model describes a real material.
 
 ## Check the proofs
 
-You need [mise](https://mise.jdx.dev/) and about 11 GB of free space.
+You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
 
 ```sh
 mise install
-mise run setup   # downloads Mathlib, already compiled
+mise run setup   # downloads the parts of Mathlib that the proofs import
 mise run check
 ```
 
@@ -37,11 +37,14 @@ To step through a proof, open the folder in VS Code with the
    assumptions. A measurement or a numerical estimate does not qualify.
 2. Create `Caefisica/<Subject>/<Result>.lean`, named after the result.
    `mise run check` picks it up.
-3. Follow Mathlib's [naming](https://leanprover-community.github.io/contribute/naming.html)
+3. Import only the Mathlib modules that the proof needs, never all of `Mathlib`,
+   which takes 5 GB more. Then run `mise run setup` again to download them.
+   `#min_imports in` before a theorem suggests which ones.
+4. Follow Mathlib's [naming](https://leanprover-community.github.io/contribute/naming.html)
    and [style](https://leanprover-community.github.io/contribute/style.html)
    guides, and use the subject as the namespace. Start the file with what it
    proves.
-4. Add a row to the table above.
+5. Add a row to the table above.
 
 [Physlib](https://github.com/leanprover-community/physlib) is a larger project
 that covers more areas of physics.
