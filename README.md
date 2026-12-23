@@ -60,6 +60,25 @@ whether a model describes a real material.
 | [CanonicalCommutation](Caefisica/QuantumMechanics/CanonicalCommutation.lean) | Momentum generates the translations, its components commute, and [xᵢ, pⱼ] = iħ δᵢⱼ | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
 | [PlaneWaves](Caefisica/QuantumMechanics/PlaneWaves.lean) | The states of definite momentum are the multiples of a plane wave, and no others | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
 
+## Modern physics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [ComptonScattering](Caefisica/ModernPhysics/ComptonScattering.lean) | A photon that hits an electron at rest conserves energy and momentum exactly when its wavelength grows by h/(mc) (1 − cos θ) | [Efecto Compton](https://web.caefisica.workers.dev/apuntes/física-moderna/4-efecto-compton/) |
+| [WienDisplacement](Caefisica/ModernPhysics/WienDisplacement.lean) | Planck's distribution has a single maximum, at λT = hc/(xk), where x is the only positive solution of 5(1 − e⁻ˣ) = x | [Radiación de cuerpo negro](https://web.caefisica.workers.dev/apuntes/física-moderna/2-cuerpo-negro/) |
+
+## General relativity
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [CircularOrbits](Caefisica/GeneralRelativity/CircularOrbits.lean) | Around a black hole, light has a single circular orbit, at 3GM. A massive particle has none, one or two, and the stable ones lie beyond 6GM | [Geodésicas](https://web.caefisica.workers.dev/apuntes/relatividad-general/3-geodésicas/) |
+
+## Electromagnetism
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [LeviCivita](Caefisica/Electromagnetism/LeviCivita.lean) | The products of two Levi-Civita tensors, and the triple cross product A × (B × C) = B(A · C) − C(A · B) | [Notación indicial y campos vectoriales](https://web.caefisica.workers.dev/apuntes/electromagnetismo/1-análisis-vectorial/) |
+
 ## Check the proofs
 
 You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
