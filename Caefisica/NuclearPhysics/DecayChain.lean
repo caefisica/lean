@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.Calculus.MeanValue
+public import Caefisica.Calculus.ZeroDerivative
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
@@ -43,23 +43,30 @@ theorem hasDerivAt_daughters (h : l₁ ≠ l₂) (t : ℝ) :
   field_simp
   ring
 
-/-- **The formula is the only solution** that starts without daughters. -/
+/-- A quantity that decays, `g' = -l g`, and starts at zero stays at zero, because
+`g exp (l t)` is constant. -/
+theorem eq_zero_of_decay {g : ℝ → ℝ} {l : ℝ} (hg : ∀ t, HasDerivAt g (-l * g t) t)
+    (h0 : g 0 = 0) (t : ℝ) : g t = 0 := by
+  have hconst (t : ℝ) : HasDerivAt (fun t => g t * exp (-(-l) * t)) 0 t := by
+    refine ((hg t).mul (hasDerivAt_exp_neg_mul (-l) t)).congr_deriv ?_
+    ring
+  have h := Calculus.eq_of_hasDerivAt_zero hconst t 0
+  rw [h0, zero_mul] at h
+  exact (mul_eq_zero.mp h).resolve_right (exp_pos _).ne'
+
+/-- **The formula is the only solution** that starts without daughters. The
+difference between two solutions decays, and it starts at zero. -/
 theorem eq_daughters (h : l₁ ≠ l₂) {N₂ : ℝ → ℝ} (h0 : N₂ 0 = 0)
     (hN : ∀ t, HasDerivAt N₂ (l₁ * parents l₁ N₀ t - l₂ * N₂ t) t) :
     N₂ = daughters l₁ l₂ N₀ := by
-  have hg : ∀ t, HasDerivAt
-      (fun t => (N₂ t - daughters l₁ l₂ N₀ t) * exp (-(-l₂) * t)) 0 t := by
-    intro t
-    refine (((hN t).sub (hasDerivAt_daughters h t)).mul
-      (hasDerivAt_exp_neg_mul (-l₂) t)).congr_deriv ?_
-    simp only [Pi.sub_apply]
+  have hdiff (t : ℝ) : HasDerivAt (N₂ - daughters l₁ l₂ N₀)
+      (-l₂ * (N₂ - daughters l₁ l₂ N₀) t) t := by
+    refine ((hN t).sub (hasDerivAt_daughters h t)).congr_deriv ?_
+    rw [Pi.sub_apply]
     ring
+  have hstart : (N₂ - daughters l₁ l₂ N₀) 0 = 0 := by simp [h0, daughters]
   funext t
-  have hc := is_const_of_deriv_eq_zero (fun t => (hg t).differentiableAt)
-    (fun t => (hg t).deriv) t 0
-  have hz : daughters l₁ l₂ N₀ 0 = 0 := by simp [daughters]
-  simp only [h0, hz, sub_zero, zero_mul] at hc
-  exact sub_eq_zero.mp ((mul_eq_zero.mp hc).resolve_right (exp_pos _).ne')
+  exact sub_eq_zero.mp (eq_zero_of_decay hdiff hstart t)
 
 /-- **Transient equilibrium.** When the parent lives longer, the activity of the
 daughter divided by that of the parent tends to `l₂ / (l₂ - l₁)`. -/

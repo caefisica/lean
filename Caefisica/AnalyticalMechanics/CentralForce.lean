@@ -1,8 +1,8 @@
 module
 
+public import Caefisica.Calculus.ZeroDerivative
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.LinearAlgebra.CrossProduct
 
 /-!
@@ -37,9 +37,9 @@ theorem hasDerivAt_cross {a : Fin 3 → ℝ} {t : ℝ} (hr : HasDerivAt r (v t) 
 central force. The angular momentum is the mass times `r × v`. -/
 theorem cross_eq_cross (hr : ∀ t, HasDerivAt r (v t) t)
     (hv : ∀ t, HasDerivAt v (f t • r t) t) (s t : ℝ) : r t ⨯₃ v t = r s ⨯₃ v s := by
-  have h : ∀ t, HasDerivAt (fun t => r t ⨯₃ v t) 0 t := fun t => by
+  have h (t : ℝ) : HasDerivAt (fun t => r t ⨯₃ v t) 0 t := by
     simpa using hasDerivAt_cross (hr t) (hv t)
-  exact is_const_of_deriv_eq_zero (fun t => (h t).differentiableAt) (fun t => (h t).deriv) t s
+  exact Calculus.eq_of_hasDerivAt_zero h t s
 
 /-- **The motion stays in a plane**, the one perpendicular to `r × v` at any
 chosen time `s`. -/

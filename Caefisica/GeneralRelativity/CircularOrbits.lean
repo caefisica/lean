@@ -96,48 +96,66 @@ theorem isCircularOrbit_of_eq (hμ : 0 < μ) (h : L ^ 2 = 12 * μ ^ 2) :
   · rintro rfl
     exact ⟨by positivity, by ring⟩
 
-/-- **With more angular momentum there are two circular orbits.** -/
-theorem isCircularOrbit_of_lt (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) :
-    IsCircularOrbit 1 μ L r ↔ r = (L ^ 2 + √(L ^ 4 - 12 * μ ^ 2 * L ^ 2)) / (2 * μ) ∨
-      r = (L ^ 2 - √(L ^ 4 - 12 * μ ^ 2 * L ^ 2)) / (2 * μ) := by
+/-! ### The two radii
+
+The circular orbits of a massive particle solve `μ r² - L² r + 3 μ L² = 0`. -/
+
+/-- The root of the discriminant, `√(L⁴ - 12 μ² L²)`. -/
+noncomputable def discriminantRoot (μ L : ℝ) : ℝ := √(L ^ 4 - 12 * μ ^ 2 * L ^ 2)
+
+noncomputable def outerRadius (μ L : ℝ) : ℝ := (L ^ 2 + discriminantRoot μ L) / (2 * μ)
+
+noncomputable def innerRadius (μ L : ℝ) : ℝ := (L ^ 2 - discriminantRoot μ L) / (2 * μ)
+
+theorem discriminantRoot_sq (h : 12 * μ ^ 2 < L ^ 2) :
+    discriminantRoot μ L ^ 2 = L ^ 4 - 12 * μ ^ 2 * L ^ 2 := by
+  refine Real.sq_sqrt ?_
+  have : 0 ≤ L ^ 2 * (L ^ 2 - 12 * μ ^ 2) := mul_nonneg (sq_nonneg L) (sub_pos.mpr h).le
+  linarith
+
+theorem discriminantRoot_lt (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) :
+    discriminantRoot μ L < L ^ 2 := by
   have hL : 0 < L ^ 2 := lt_trans (by positivity) h
-  have hd : 0 ≤ L ^ 4 - 12 * μ ^ 2 * L ^ 2 := by nlinarith
-  have hs := Real.sq_sqrt hd
-  set s := √(L ^ 4 - 12 * μ ^ 2 * L ^ 2)
-  have hs0 : 0 ≤ s := Real.sqrt_nonneg _
-  have hsL : s < L ^ 2 := by
-    refine lt_of_pow_lt_pow_left₀ 2 hL.le ?_
-    have : 0 < μ ^ 2 * L ^ 2 := by positivity
-    nlinarith
-  have hfactor : 4 * μ * (1 * μ * r ^ 2 - L ^ 2 * r + 3 * μ * L ^ 2) =
-      (r * (2 * μ) - (L ^ 2 + s)) * (r * (2 * μ) - (L ^ 2 - s)) := by
-    linear_combination hs
-  have h2μ : 2 * μ ≠ 0 := by positivity
-  rw [isCircularOrbit_iff, eq_div_iff h2μ, eq_div_iff h2μ]
-  constructor
-  · rintro ⟨-, hc⟩
-    rw [hc, mul_zero, eq_comm, mul_eq_zero, sub_eq_zero, sub_eq_zero] at hfactor
-    exact hfactor
-  · intro hr
-    refine ⟨?_, ?_⟩
-    · refine pos_of_mul_pos_left (b := 2 * μ) ?_ (by positivity)
-      rcases hr with hr | hr <;> rw [hr] <;> linarith
-    · have : 4 * μ * (1 * μ * r ^ 2 - L ^ 2 * r + 3 * μ * L ^ 2) = 0 := by
-        rw [hfactor]
-        rcases hr with hr | hr <;> rw [hr] <;> ring
-      exact (mul_eq_zero.mp this).resolve_left (by positivity)
+  refine lt_of_pow_lt_pow_left₀ 2 hL.le ?_
+  rw [discriminantRoot_sq h]
+  have : 0 < 12 * μ ^ 2 * L ^ 2 := by positivity
+  linarith
+
+theorem lt_discriminantRoot (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) :
+    L ^ 2 - 12 * μ ^ 2 < discriminantRoot μ L := by
+  refine Real.lt_sqrt_of_sq_lt ?_
+  have : 0 < 12 * μ ^ 2 * (L ^ 2 - 12 * μ ^ 2) := mul_pos (by positivity) (sub_pos.mpr h)
+  linarith
+
+theorem innerRadius_pos (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) : 0 < innerRadius μ L :=
+  div_pos (sub_pos.mpr (discriminantRoot_lt hμ h)) (by positivity)
 
 /-- The outer orbit lies beyond `6 μ` and the inner one within it. -/
 theorem radii_bounds (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) :
-    6 * μ < (L ^ 2 + √(L ^ 4 - 12 * μ ^ 2 * L ^ 2)) / (2 * μ) ∧
-      (L ^ 2 - √(L ^ 4 - 12 * μ ^ 2 * L ^ 2)) / (2 * μ) < 6 * μ := by
-  have hd : 0 ≤ L ^ 4 - 12 * μ ^ 2 * L ^ 2 := by nlinarith [sq_nonneg L]
-  have hs : L ^ 2 - 12 * μ ^ 2 < √(L ^ 4 - 12 * μ ^ 2 * L ^ 2) := by
-    refine Real.lt_sqrt_of_sq_lt ?_
-    nlinarith [mul_pos (pow_pos hμ 2) (sub_pos.mpr h)]
+    6 * μ < outerRadius μ L ∧ innerRadius μ L < 6 * μ := by
   have h2μ : 0 < 2 * μ := by positivity
-  rw [lt_div_iff₀ h2μ, div_lt_iff₀ h2μ]
-  constructor <;> nlinarith [Real.sqrt_nonneg (L ^ 4 - 12 * μ ^ 2 * L ^ 2)]
+  have hroot := lt_discriminantRoot hμ h
+  rw [outerRadius, innerRadius, lt_div_iff₀ h2μ, div_lt_iff₀ h2μ]
+  constructor <;> linarith
+
+theorem quadratic_eq_mul (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) (r : ℝ) :
+    1 * μ * r ^ 2 - L ^ 2 * r + 3 * μ * L ^ 2 =
+      μ * ((r - outerRadius μ L) * (r - innerRadius μ L)) := by
+  rw [outerRadius, innerRadius]
+  field_simp
+  linear_combination discriminantRoot_sq h
+
+/-- **With more angular momentum there are two circular orbits.** -/
+theorem isCircularOrbit_of_lt (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) :
+    IsCircularOrbit 1 μ L r ↔ r = outerRadius μ L ∨ r = innerRadius μ L := by
+  rw [isCircularOrbit_iff, quadratic_eq_mul hμ h, mul_eq_zero, or_iff_right hμ.ne', mul_eq_zero,
+    sub_eq_zero, sub_eq_zero]
+  refine and_iff_right_of_imp ?_
+  rintro (rfl | rfl)
+  · exact lt_trans (by positivity) (radii_bounds hμ h).1
+  · exact innerRadius_pos hμ h
+
+/-! ### Stability -/
 
 /-- Every circular orbit of a massive particle lies beyond the photon sphere. -/
 theorem IsCircularOrbit.three_mul_lt (hμ : 0 < μ) (h : IsCircularOrbit 1 μ L r) : 3 * μ < r := by
@@ -147,6 +165,7 @@ theorem IsCircularOrbit.three_mul_lt (hμ : 0 < μ) (h : IsCircularOrbit 1 μ L 
     linarith
   exact sub_pos.mp (pos_of_mul_pos_right this (sq_nonneg L))
 
+/-- The sign of `V''` at a circular orbit is the sign of `r - 6 μ`. -/
 theorem IsCircularOrbit.deriv_deriv (hμ : 0 < μ) (h : IsCircularOrbit 1 μ L r) :
     deriv (deriv (effectivePotential 1 μ L)) r = μ * (r - 6 * μ) / (r ^ 3 * (r - 3 * μ)) := by
   have h3 : r - 3 * μ ≠ 0 := (sub_pos.mpr (h.three_mul_lt hμ)).ne'
@@ -187,5 +206,12 @@ theorem IsCircularOrbit.isLocalMax (hμ : 0 < μ) (h : IsCircularOrbit 1 μ L r)
     (hasDerivAt_effectivePotential h0.ne').continuousAt
   rw [h.deriv_deriv hμ]
   exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hμ (sub_neg.mpr hr)) (by positivity)
+
+/-- **Of the two orbits, the outer one is stable and the inner one is not.** -/
+theorem stability_of_lt (hμ : 0 < μ) (h : 12 * μ ^ 2 < L ^ 2) :
+    IsLocalMin (effectivePotential 1 μ L) (outerRadius μ L) ∧
+      IsLocalMax (effectivePotential 1 μ L) (innerRadius μ L) :=
+  ⟨((isCircularOrbit_of_lt hμ h).mpr (Or.inl rfl)).isLocalMin hμ (radii_bounds hμ h).1,
+    ((isCircularOrbit_of_lt hμ h).mpr (Or.inr rfl)).isLocalMax hμ (radii_bounds hμ h).2⟩
 
 end GeneralRelativity
