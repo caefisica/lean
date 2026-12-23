@@ -18,6 +18,20 @@ whether a model describes a real material.
 | [TightBindingChain](Caefisica/SolidState/TightBindingChain.lean) | Bloch waves are eigenstates of the chain, and the band is 4B wide | [Bandas de energía](https://web.caefisica.workers.dev/apuntes/estado-sólido/3-bandas-de-energía/) |
 | [LennardJones](Caefisica/SolidState/LennardJones.lean) | The potential has a single minimum, at 2^(1/6) σ | [Enlace químico](https://web.caefisica.workers.dev/apuntes/estado-sólido/6-enlace-químico/) |
 
+## Optics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [BrewsterAngle](Caefisica/Optics/BrewsterAngle.lean) | Light polarized in the plane of incidence is not reflected exactly when the reflected and refracted rays are perpendicular, and then tan θ = n₂/n₁ | [Polarización](https://web.caefisica.workers.dev/apuntes/óptica/3-polarización/) |
+| [DiffractionGrating](Caefisica/Optics/DiffractionGrating.lean) | N slits give the pattern sin(Nδ/2) / sin(δ/2), with its principal maxima exactly where d sin θ = mλ | [Difracción](https://web.caefisica.workers.dev/apuntes/óptica/5-difracción/) |
+
+## Nuclear physics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [DecayChain](Caefisica/NuclearPhysics/DecayChain.lean) | The formula for the daughters of a radioactive parent is the only solution, and gives the transient equilibrium | [Radiactividad](https://web.caefisica.workers.dev/apuntes/física-nuclear/4-radiactividad/) |
+| [PairProduction](Caefisica/NuclearPhysics/PairProduction.lean) | A photon cannot become an electron and a positron in empty space | [Radiación y materia](https://web.caefisica.workers.dev/apuntes/física-nuclear/6-radiación-y-materia/) |
+
 ## Check the proofs
 
 You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
@@ -44,7 +58,7 @@ To step through a proof, open the folder in VS Code with the
    and [style](https://leanprover-community.github.io/contribute/style.html)
    guides, and use the subject as the namespace. Start the file with what it
    proves.
-5. Add a row to the table above.
+5. Add a row to the subject's table above.
 
 [Physlib](https://github.com/leanprover-community/physlib) is a larger project
 that covers more areas of physics.
