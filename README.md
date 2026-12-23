@@ -46,6 +46,20 @@ whether a model describes a real material.
 | [GibbsDistribution](Caefisica/StatisticalPhysics/GibbsDistribution.lean) | The Gibbs distribution is the only minimum of the free energy | [Entropía y flujo de calor](https://web.caefisica.workers.dev/apuntes/física-estadística/8a-entropía/) |
 | [MeanFieldMagnet](Caefisica/StatisticalPhysics/MeanFieldMagnet.lean) | Without a field, the mean-field equation has three solutions below the critical temperature, and only m = 0 from there up | [Ferromagnetismo y modelo de Ising](https://web.caefisica.workers.dev/apuntes/física-estadística/12-modelo-de-ising/) |
 
+## Thermodynamics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [MaxwellRelations](Caefisica/Thermodynamics/MaxwellRelations.lean) | The differentials of U, F, H and G give the four Maxwell relations | [Potenciales termodinámicos](https://web.caefisica.workers.dev/apuntes/termodinámica/5-potenciales-termodinámicos/) |
+| [ThirdLaw](Caefisica/Thermodynamics/ThirdLaw.lean) | If the heat capacity has a limit at absolute zero, that limit is zero. No finite number of cooling steps reaches absolute zero | [Tercera ley](https://web.caefisica.workers.dev/apuntes/termodinámica/6-tercera-ley/) |
+
+## Quantum mechanics
+
+| File | Result | Notes (in Spanish) |
+| --- | --- | --- |
+| [CanonicalCommutation](Caefisica/QuantumMechanics/CanonicalCommutation.lean) | Momentum generates the translations, its components commute, and [xᵢ, pⱼ] = iħ δᵢⱼ | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
+| [PlaneWaves](Caefisica/QuantumMechanics/PlaneWaves.lean) | The states of definite momentum are the multiples of a plane wave, and no others | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
+
 ## Check the proofs
 
 You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
