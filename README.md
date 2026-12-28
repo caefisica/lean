@@ -67,6 +67,7 @@ whether a model describes a real material.
 | --- | --- | --- |
 | [GibbsDistribution](Caefisica/StatisticalPhysics/GibbsDistribution.lean) | The Gibbs distribution is the only minimum of the free energy | [Entropía y flujo de calor](https://web.caefisica.workers.dev/apuntes/física-estadística/8a-entropía/) |
 | [MeanFieldMagnet](Caefisica/StatisticalPhysics/MeanFieldMagnet.lean) | Without a field, the mean-field equation has three solutions below the critical temperature, and only m = 0 from there up | [Ferromagnetismo y modelo de Ising](https://web.caefisica.workers.dev/apuntes/física-estadística/12-modelo-de-ising/) |
+| [OscillatorQuanta](Caefisica/StatisticalPhysics/OscillatorQuanta.lean) | N oscillators share k quanta in (N + k − 1)! / (k! (N − 1)!) ways, which gives the distribution of the total energy in thermal equilibrium | [Ensembles](https://euf.caefisica.workers.dev/teoria/ensembles) |
 
 ## Thermodynamics
 
@@ -81,6 +82,8 @@ whether a model describes a real material.
 | --- | --- | --- |
 | [CanonicalCommutation](Caefisica/QuantumMechanics/CanonicalCommutation.lean) | Momentum generates the translations, its components commute, and [xᵢ, pⱼ] = iħ δᵢⱼ | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
 | [PlaneWaves](Caefisica/QuantumMechanics/PlaneWaves.lean) | The states of definite momentum are the multiples of a plane wave, and no others | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
+| [InfiniteWell](Caefisica/QuantumMechanics/InfiniteWell.lean) | The mean square position in the even states of an infinite well, and the probability that a particle stays in the ground state when the well suddenly widens | [Potenciales en una dimensión](https://euf.caefisica.workers.dev/teoria/potenciales-1d) |
+| [SpinHalf](Caefisica/QuantumMechanics/SpinHalf.lean) | A spin 1/2 measured along any axis gives only ±ħ/2, and an axis tilted by θ gives +ħ/2 with probability cos²(θ/2) | [Momento angular y espín](https://euf.caefisica.workers.dev/teoria/momento-angular) |
 
 ## Modern physics
 
@@ -128,8 +131,10 @@ To step through a proof, open the folder in VS Code with the
 
 ## Add a proof
 
-1. Pick a result from the notes that follows mathematically from its
-   assumptions. A measurement or a numerical estimate does not qualify.
+1. Pick a result from the notes, or from the theory sheets of the
+   [exam practice site](https://euf.caefisica.workers.dev), that follows
+   mathematically from its assumptions. A measurement or a numerical estimate
+   does not qualify.
 2. Create `Caefisica/<Subject>/<Result>.lean`, named after the result.
    `mise run check` picks it up.
 3. Import only the Mathlib modules that the proof needs, never all of `Mathlib`,
