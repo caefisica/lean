@@ -67,7 +67,7 @@ whether a model describes a real material.
 | --- | --- | --- |
 | [GibbsDistribution](Caefisica/StatisticalPhysics/GibbsDistribution.lean) | The Gibbs distribution is the only minimum of the free energy | [Entropía y flujo de calor](https://web.caefisica.workers.dev/apuntes/física-estadística/8a-entropía/) |
 | [MeanFieldMagnet](Caefisica/StatisticalPhysics/MeanFieldMagnet.lean) | Without a field, the mean-field equation has three solutions below the critical temperature, and only m = 0 from there up | [Ferromagnetismo y modelo de Ising](https://web.caefisica.workers.dev/apuntes/física-estadística/12-modelo-de-ising/) |
-| [OscillatorQuanta](Caefisica/StatisticalPhysics/OscillatorQuanta.lean) | N oscillators share k quanta in (N + k − 1)! / (k! (N − 1)!) ways, which gives the distribution of the total energy in thermal equilibrium | [Ensambles](https://euf.caefisica.workers.dev/teoria/ensembles) |
+| [OscillatorQuanta](Caefisica/StatisticalPhysics/OscillatorQuanta.lean) | N oscillators share k quanta in (N + k − 1)! / (k! (N − 1)!) ways, which gives the distribution of the total energy in thermal equilibrium | [Ensembles](https://euf.caefisica.workers.dev/teoria/ensembles) |
 
 ## Thermodynamics
 
