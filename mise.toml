@@ -2,7 +2,7 @@
 # Editors read the version from lean-toolchain, so mise takes it from there.
 lean = "{{ read_file(path='lean-toolchain') | trim | split(pat=':v') | last }}"
 
-[tasks.setup]
+[tasks.install]
 description = "Download the parts of Mathlib that the proofs import, already compiled"
 run = "lake exe cache get Caefisica/*/*.lean"
 
