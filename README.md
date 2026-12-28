@@ -123,7 +123,7 @@ You need [mise](https://mise.jdx.dev/) and about 7 GB of free space.
 
 ```sh
 mise install
-mise run setup   # downloads the parts of Mathlib that the proofs import
+mise run install   # downloads the parts of Mathlib that the proofs import
 mise run check
 ```
 
@@ -139,7 +139,7 @@ To step through a proof, open the folder in VS Code with the
 2. Create `Caefisica/<Subject>/<Result>.lean`, named after the result.
    `mise run check` picks it up.
 3. Import only the Mathlib modules that the proof needs, never all of `Mathlib`,
-   which takes 5 GB more. Then run `mise run setup` again to download them.
+   which takes 5 GB more. Then run `mise run install` again to download them.
    `#min_imports in` before a theorem suggests which ones.
 4. Follow Mathlib's [naming](https://leanprover-community.github.io/contribute/naming.html)
    and [style](https://leanprover-community.github.io/contribute/style.html)
