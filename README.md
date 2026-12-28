@@ -75,6 +75,7 @@ whether a model describes a real material.
 | --- | --- | --- |
 | [MaxwellRelations](Caefisica/Thermodynamics/MaxwellRelations.lean) | The differentials of U, F, H and G give the four Maxwell relations | [Potenciales termodinámicos](https://web.caefisica.workers.dev/apuntes/termodinámica/5-potenciales-termodinámicos/) |
 | [ThirdLaw](Caefisica/Thermodynamics/ThirdLaw.lean) | If the heat capacity has a limit at absolute zero, that limit is zero. No finite number of cooling steps reaches absolute zero | [Tercera ley](https://web.caefisica.workers.dev/apuntes/termodinámica/6-tercera-ley/) |
+| [PhaseEquilibrium](Caefisica/Thermodynamics/PhaseEquilibrium.lean) | The total entropy of two phases that exchange energy, volume and particles is stationary exactly when they share temperature, pressure and chemical potential. A maximum of the entropy therefore gives the three equalities | [Equilibrio de fases](https://web.caefisica.workers.dev/apuntes/termodinámica/7-equilibrio-de-fases/) |
 
 ## Quantum mechanics
 
