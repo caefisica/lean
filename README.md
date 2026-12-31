@@ -76,6 +76,7 @@ whether a model describes a real material.
 | [MaxwellRelations](Caefisica/Thermodynamics/MaxwellRelations.lean) | The differentials of U, F, H and G give the four Maxwell relations | [Potenciales termodinámicos](https://web.caefisica.workers.dev/apuntes/termodinámica/5-potenciales-termodinámicos/) |
 | [ThirdLaw](Caefisica/Thermodynamics/ThirdLaw.lean) | If the heat capacity has a limit at absolute zero, that limit is zero. No finite number of cooling steps reaches absolute zero | [Tercera ley](https://web.caefisica.workers.dev/apuntes/termodinámica/6-tercera-ley/) |
 | [PhaseEquilibrium](Caefisica/Thermodynamics/PhaseEquilibrium.lean) | The total entropy of two phases that exchange energy, volume and particles is stationary exactly when they share temperature, pressure and chemical potential. A maximum of the entropy therefore gives the three equalities | [Equilibrio de fases](https://web.caefisica.workers.dev/apuntes/termodinámica/7-equilibrio-de-fases/) |
+| [HeatExchange](Caefisica/Thermodynamics/HeatExchange.lean) | Heat between a body and a reservoir, or between two equal bodies, always increases the total entropy. An engine between two equal bodies gives at most the work C(√T₁ − √T₂)² | [Entropía](https://euf.caefisica.workers.dev/teoria/entropia) |
 
 ## Quantum mechanics
 
@@ -85,6 +86,7 @@ whether a model describes a real material.
 | [PlaneWaves](Caefisica/QuantumMechanics/PlaneWaves.lean) | The states of definite momentum are the multiples of a plane wave, and no others | [Operadores de posición y de momento](https://web.caefisica.workers.dev/apuntes/cuántica/1-operadores-de-posición-y-momento/) |
 | [InfiniteWell](Caefisica/QuantumMechanics/InfiniteWell.lean) | The mean square position in the even states of an infinite well, and the probability that a particle stays in the ground state when the well suddenly widens | [Potenciales en una dimensión](https://euf.caefisica.workers.dev/teoria/potenciales-1d) |
 | [SpinHalf](Caefisica/QuantumMechanics/SpinHalf.lean) | A spin 1/2 measured along any axis gives only ±ħ/2, and an axis tilted by θ gives +ħ/2 with probability cos²(θ/2) | [Momento angular y espín](https://euf.caefisica.workers.dev/teoria/momento-angular) |
+| [AngularMomentum](Caefisica/QuantumMechanics/AngularMomentum.lean) | The commutators alone give the ladder: J± moves the value of Jz by ±ħ, Jz commutes with J², and J∓J± = J² − Jz² ∓ ħJz | [Momento angular y espín](https://euf.caefisica.workers.dev/teoria/momento-angular) |
 
 ## Modern physics
 
